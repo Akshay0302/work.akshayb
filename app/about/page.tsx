@@ -1,63 +1,83 @@
+import { ParallaxImage, Reveal } from "@/components/Motion";
+import { links } from "@/data/projects";
+
 export const metadata = { title: "About — Akshay Bhatnagar" };
 
 const jobs = [
-  { co: "Lucid Motors", when: "June 2025 – Present", role: "Product Designer II", body: "Design HMI and mobile experiences across Midsize, Air and Gravity, owning multiple in-vehicle apps. Test in real vehicles and improve design-to-dev efficiency by 20%. Our team creates AI workflows and uses the Figma MCP to bring ideas and designs to life as working prototypes." },
-  { co: "AirGlide", when: "Mar – May 2024", role: "UI/UX Designer", body: "Designed an interactive airport cart UI for seamless navigation and engagement." },
-  { co: "BMW Group (concept project)", when: "Jan – Mar 2024", role: "Interaction Designer", body: "Designed a climate control interface driven by research insights." },
-  { co: "Park+", when: "Feb 2022 – Dec 2023", role: "Product Designer (UX/UI)", body: "Led end-to-end product design for two years: +20% engagement, +10% satisfaction, +15% retention through research, wireframing, usability testing and iteration." },
+  { co: "Lucid Motors", when: "2025 — Now", role: "Product Designer II", body: "In-car apps for Air, Gravity and Midsize. We create AI workflows and use the Figma MCP to bring designs to life." },
+  { co: "Park+", when: "2022 — 2023", role: "Product Designer", body: "Two years on a car-owner super app. +20% engagement, +15% retention." },
 ];
-
-const skills = ["UX design", "UI design", "Product design", "Design systems", "Interaction design", "Prototyping", "UX research", "Usability testing", "Motion design", "AI workflows", "Figma MCP", "Claude Code"];
+const awards = [
+  { t: "Red Dot Award", d: "Aegis, wearable crypto wallet" },
+  { t: "Seam Social × SCAD Pro", d: "Best Mini App Design & Concept, 2024" },
+  { t: "SCAD Intramural Sports", d: "2× Badminton Mixed Doubles Champion" },
+];
+const skills = ["Product design", "Interaction design", "Design systems", "UX research", "Usability testing", "Prototyping", "Motion design", "AI workflows"];
+const tools = ["Figma", "Figma MCP", "Claude Code", "Cursor", "Framer", "ProtoPie", "Spline", "Rhino", "KeyShot", "Adobe Suite", "Webflow", "Notion", "Miro"];
 
 export default function About() {
   return (
-    <div className="mx-auto w-full max-w-[1120px] px-5 sm:px-8">
-      <p className="label mt-8">About</p>
-      <h1 className="mt-3 font-serif text-[clamp(2.25rem,6vw,4.5rem)] leading-[1.05] tracking-tight max-w-[20ch]">
-        I design impactful, user-centred products and build them with AI.
-      </h1>
-      <p className="mt-6 max-w-[62ch] text-lg text-muted leading-relaxed">
-        I&rsquo;m a product designer with 4+ years across mobile apps and in-vehicle interfaces. I work from research to shipped UI, and I use AI workflows and the Figma MCP to turn designs into code-ready prototypes. At Lucid, our team does the same to bring ideas and designs to real life.
-      </p>
+    <div className="px-5 sm:px-8 pt-32 sm:pt-40">
+      <div className="grid gap-10 md:grid-cols-12 md:items-end">
+        <div className="md:col-span-7">
+          <p className="label text-muted">About</p>
+          <h1 className="display mt-4 text-[clamp(3rem,9vw,9rem)]">Hi, I&rsquo;m <em className="text-accent">Akshay.</em></h1>
+          <p className="mt-8 max-w-[46ch] text-lg text-muted leading-relaxed">
+            A product designer with 4+ years across mobile apps and in-car interfaces. I started in industrial design, studied at SCAD, and now design at Lucid Motors.
+          </p>
+          <div className="mt-8 flex flex-wrap gap-x-8 gap-y-3">
+            <a className="label border-b border-current pb-1 hover:text-accent" href={links.resume} target="_blank" rel="noopener noreferrer">Resume ↗</a>
+            <a className="label border-b border-current pb-1 hover:text-accent" href={links.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+          </div>
+        </div>
+        <div className="md:col-span-5">
+          <ParallaxImage src="/akshay.jpg" alt="Akshay Bhatnagar working at his desk" eager className="aspect-[4/5] rounded-2xl bg-surface" />
+        </div>
+      </div>
 
-      <section className="mt-14 border-t border-line pt-10" aria-labelledby="exp">
-        <h2 id="exp" className="label">Experience</h2>
-        <ul className="mt-6 grid gap-8">
+      <section aria-labelledby="exp" className="mt-28">
+        <h2 id="exp" className="label border-t border-line pt-4">Experience</h2>
+        <ul>
           {jobs.map((j) => (
-            <li key={j.co} className="grid gap-2 sm:grid-cols-[220px_1fr]">
-              <div>
-                <p className="font-medium">{j.co}</p>
-                <p className="text-sm text-muted">{j.when}</p>
-              </div>
-              <div>
-                <p className="font-serif text-2xl">{j.role}</p>
-                <p className="mt-1 text-muted leading-relaxed max-w-[62ch]">{j.body}</p>
-              </div>
+            <Reveal key={j.co}>
+              <li className="grid gap-3 border-b border-line py-8 md:grid-cols-12 md:items-baseline">
+                <span className="label text-muted md:col-span-2">{j.when}</span>
+                <h3 className="display text-[clamp(2.25rem,6vw,5rem)] md:col-span-5">{j.co}</h3>
+                <div className="md:col-span-4 md:col-start-9">
+                  <p className="label">{j.role}</p>
+                  <p className="mt-2 text-muted">{j.body}</p>
+                </div>
+              </li>
+            </Reveal>
+          ))}
+        </ul>
+      </section>
+
+      <section aria-labelledby="aw" className="mt-24">
+        <h2 id="aw" className="label border-t border-line pt-4">Recognition</h2>
+        <ul>
+          {awards.map((a) => (
+            <li key={a.t} className="grid gap-2 border-b border-line py-6 md:grid-cols-12 md:items-baseline">
+              <h3 className="display text-3xl md:col-span-7">{a.t}</h3>
+              <p className="text-muted md:col-span-4 md:col-start-9">{a.d}</p>
             </li>
           ))}
         </ul>
       </section>
 
-      <section className="mt-14 border-t border-line pt-10" aria-labelledby="awards">
-        <h2 id="awards" className="label">Awards</h2>
-        <ul className="mt-6 grid gap-6">
-          <li className="grid gap-2 sm:grid-cols-[220px_1fr]">
-            <div><p className="font-medium">Red Dot Award</p><p className="text-sm text-muted">Aegis</p></div>
-            <p className="text-muted">Winner for the wearable crypto wallet concept.</p>
-          </li>
-          <li className="grid gap-2 sm:grid-cols-[220px_1fr]">
-            <div><p className="font-medium">Seam Social x SCAD Pro</p><p className="text-sm text-muted">2024</p></div>
-            <p className="text-muted">Best Mini App Design &amp; Concept, for a meme-focused mini app that later grew into a full app.</p>
-          </li>
-        </ul>
-      </section>
-
-      <section className="mt-14 border-t border-line pt-10" aria-labelledby="skills">
-        <h2 id="skills" className="label">Skills &amp; tools</h2>
-        <ul className="mt-5 flex flex-wrap gap-2">
-          {skills.map((s) => <li key={s} className="rounded-full border border-line bg-surface px-4 py-2 text-sm">{s}</li>)}
-        </ul>
-        <p className="mt-5 text-sm text-muted">Figma, Framer, Notion, Webflow, Spline, Adobe Suite, Rhino, KeyShot, Slack, Miro, Cursor, GitHub, Vercel.</p>
+      <section aria-labelledby="sk" className="mt-24 grid gap-12 md:grid-cols-2">
+        <div>
+          <h2 id="sk" className="label border-t border-line pt-4">Skills</h2>
+          <ul className="mt-6 flex flex-wrap gap-2">
+            {skills.map((s) => <li key={s} className="label rounded-full border border-line px-4 py-2.5">{s}</li>)}
+          </ul>
+        </div>
+        <div>
+          <h2 className="label border-t border-line pt-4">Tools</h2>
+          <ul className="mt-6 flex flex-wrap gap-2">
+            {tools.map((s) => <li key={s} className="label rounded-full border border-line px-4 py-2.5">{s}</li>)}
+          </ul>
+        </div>
       </section>
     </div>
   );

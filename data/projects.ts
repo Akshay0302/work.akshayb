@@ -7,13 +7,16 @@ export type Project = {
   company: string;
   year: string;
   title: string;
-  problem: string;
-  role: string;
-  solution: string;
-  result: string;
+  hook: string;
+  kind: string;
+  problem?: string;
+  role?: string;
+  solution?: string;
+  result?: string;
   resultNote?: string;
   tags: string[];
   cover: string;
+  pos?: string;
   facts: { label: string; value: string }[];
   sections: Section[];
   images: string[];
@@ -23,6 +26,8 @@ export type Project = {
 export const flagships: Project[] = [
   {
     slug: "lucid-motors",
+    hook: "The screens inside a Lucid.",
+    kind: "Lucid Motors",
     company: "Lucid Motors",
     year: "2025 – Present",
     title: "In-vehicle apps for Lucid Air, Gravity and Midsize",
@@ -33,7 +38,8 @@ export const flagships: Project[] = [
     result: "20% faster design-to-dev handoff",
     resultNote: "Team delivery metric",
     tags: ["HMI", "Automotive", "Product Designer II"],
-    cover: f("Xx0XmmQGOVKzsVq17TtRsvkGE.webp"),
+    cover: f("Vhm3Vo2LDomvwbbIbJeeP9zWgc.jpeg"),
+    pos: "50% 100%",
     facts: [
       { label: "Timeline", value: "June 2025 – Present" },
       { label: "Role", value: "Product Designer II" },
@@ -71,6 +77,8 @@ export const flagships: Project[] = [
   },
   {
     slug: "park-plus",
+    hook: "One app for everything your car needs.",
+    kind: "Park+",
     company: "Park+",
     year: "2022 – 2023",
     title: "Car servicing inside a car-owner super app",
@@ -127,6 +135,8 @@ export const flagships: Project[] = [
   },
   {
     slug: "aegis",
+    hook: "A crypto wallet you wear.",
+    kind: "Red Dot winner",
     company: "Aegis",
     year: "2025",
     title: "A wearable crypto wallet, designed in 4 days",
@@ -183,17 +193,19 @@ export const flagships: Project[] = [
   },
   {
     slug: "bmw-idrive",
+    hook: "An iDrive that goes quiet at speed.",
+    kind: "SCAD project",
     company: "BMW iDrive",
     year: "2024",
     title: "Redesigning iDrive to reduce driver distraction",
     problem: "BMW's infotainment system is complex, which distracts drivers and compromises safety.",
-    role: "Lead Product Designer and Project Manager. UX research, visual design, usability testing.",
+    role: "Led design and research on a four-person SCAD team.",
     solution:
       "Three features: Focus Mode that dims the UI at speed, a simplified Climate Control, and resizable widgets with saved presets.",
     result: "12 of 14 users chose widget resizing",
     resultNote: "Usability test, n=14. Climate task 14s vs 38s benchmark. Focus Mode 1.33s vs 2s benchmark.",
     tags: ["Automotive", "UX research", "Lead Designer"],
-    cover: f("WWyZh87aTCaJr72gwgGsKDi4FHQ.jpg"),
+    cover: f("1RSBnrURR79qM4GgbewDw5tcf3Q.webp"),
     facts: [
       { label: "Timeline", value: "4 weeks, Feb – Mar 2024" },
       { label: "Role", value: "Lead Product Designer and PM" },
@@ -223,7 +235,7 @@ export const flagships: Project[] = [
       },
     ],
     images: [
-      f("1RSBnrURR79qM4GgbewDw5tcf3Q.webp"),
+      f("WWyZh87aTCaJr72gwgGsKDi4FHQ.jpg"),
       f("PfUoAtJ8e6PdNFMT9y2anQw1Y.webp"),
       f("uZbjSxUqqOHIfYHuaOapYfzB8o0.webp"),
       f("N1iIExeiu3U050bItbMLgd3f2k.webp"),
@@ -239,6 +251,8 @@ export const flagships: Project[] = [
   },
   {
     slug: "bvam-ecommerce",
+    hook: "Backpacks, made easy to shop.",
+    kind: "E-commerce",
     company: "BVAM Enterprises",
     year: "2021 – 2022",
     title: "E-commerce catalogue redesign for a backpack brand",
@@ -270,17 +284,99 @@ export const flagships: Project[] = [
   },
 ];
 
-export type ArchiveItem = {
-  title: string;
-  line: string;
-  year: string;
-  cover: string;
-};
-
-export const archive: ArchiveItem[] = [
-  { title: "AirGlide", year: "2024", line: "Interactive airport cart UI for navigation and flight updates.", cover: f("9oDkOM4nOdgMhHTe0zr0cVAVyOA.webp") },
-  { title: "Realsense XR", year: "", line: "Step-by-step AI guidance on AR smart glasses.", cover: f("vxye3ZkFbpUb2zOaS3WlE1iLYGI.webp") },
-  { title: "360 Delivery", year: "", line: "Compare delivery prices and times across apps in one place.", cover: f("QvdE7lez767kA55NLm894QWT4WU.webp") },
-  { title: "EZ Brush", year: "", line: "A smart brushing app with routines and gamification.", cover: f("saFC3vV7rUQevO6Uu0ZTauw8atU.webp") },
-  { title: "Travel website", year: "2021", line: "Landing page redesign for a tour operator.", cover: f("iJrghARjj5pU854e9PjwpYGya3U.webp") },
+export const others: Project[] = [
+  {
+    slug: "airglide",
+    hook: "An airport cart that knows your gate.",
+    kind: "Concept",
+    company: "AirGlide",
+    year: "2024",
+    title: "In-world interface for an interactive airport cart",
+    tags: ["In-world UI", "Travel"],
+    cover: f("9oDkOM4nOdgMhHTe0zr0cVAVyOA.webp"),
+    facts: [
+      { label: "Timeline", value: "Mar – May 2024" },
+      { label: "Type", value: "In-world interface design" },
+    ],
+    sections: [
+      { title: "Problem", body: "Airports are stressful: confusing layouts, luggage to manage and no real-time flight updates." },
+      { title: "How might we", body: "Create a seamless airport experience with an interactive, multi-purpose cart that handles navigation, live flight information, luggage and children." },
+      { title: "What it solves", body: "Flight delays and cancellations. Unclear communication. Baggage issues. Navigating the terminal." },
+    ],
+    images: ["Zk5qs4XjJa8ZAt9MExTl2nAA.jpg","MbaQ5h0f4yND7UR3tsGvr69zsVc.jpg","fkhomeeKj5UMZRAlPun8GYvo.jpg","dGZ5MgMLUXVOsGZlPLpk2hZ2m8I.jpg","YkBfhhxaMyknrKyjZq0nUGkdvAU.jpg","DqVznrNKcM2jVEwNCtH2XEnpM.jpg","rvO2y9yi2kgjxMx0JDoZnfYK7Y.jpg"].map(f),
+  },
+  {
+    slug: "realsense-xr",
+    hook: "AI instructions, floating in your glasses.",
+    kind: "Extended reality",
+    company: "Realsense XR",
+    year: "",
+    title: "An AI guide for XREAL Air 2 Ultra AR glasses",
+    tags: ["XR", "AI"],
+    cover: f("vxye3ZkFbpUb2zOaS3WlE1iLYGI.webp"),
+    facts: [{ label: "Platform", value: "XREAL Air 2 Ultra AR glasses" }],
+    sections: [
+      { title: "Idea", body: "Step-by-step visual guidance for complex tasks: cooking, car repairs, music production, medical procedures and more." },
+      { title: "Key features", body: "Visual guidance overlaid on the display. Works across many tasks. Hands-free voice interaction. Learns from user feedback." },
+    ],
+    images: ["6qGznwJiceLcY92WGSAS7S2anI.webp","QohgdcTCwEUZY8yn1CPHM9SHV8.webp","Am7Z6ddIzuLnNORD9eByhUR89ug.webp","Q4zsnTQ1UhCu2t0WmTRaUsrY2Yc.webp","RJ7hSFEiow9vnZRdEZfppUeJHe0.webp","IzfsVWsEufRekesc0mCwfWZapxA.webp","yxjcS5R7rx0JNeMlNT9Hty97Q.webp"].map(f),
+  },
+  {
+    slug: "360-delivery",
+    hook: "Every delivery app, compared in one.",
+    kind: "Mobile app",
+    company: "360 Delivery",
+    year: "",
+    title: "Compare delivery prices and times in one place",
+    tags: ["Mobile", "B2C"],
+    cover: f("QvdE7lez767kA55NLm894QWT4WU.webp"),
+    facts: [{ label: "Platform", value: "Mobile app" }],
+    sections: [
+      { title: "Challenge", body: "Too many meal delivery apps, plus delays, leave users confused about where to order." },
+      { title: "Solution", body: "One list that merges services like Uber Eats and Food Panda. Sort by speed, discounts or total cost." },
+    ],
+    images: ["jOcgAqdYOBDsOna7padrQTzMnc.png","jhInmgqvEOwDdRMVEsrGYNOSw.webp","PI3RX490K5vS5kzKnWVC3MlLa4.webp","r08VESrwv3bIQ5iwX1BdM8xhU.webp","8m2JMFhIIfy5znlwzMrUu0ETdT0.webp","vf64ZXENJRxFpmCDw3fihijpY.webp"].map(f),
+  },
+  {
+    slug: "ez-brush",
+    hook: "Brushing, turned into a game.",
+    kind: "Mobile app",
+    company: "EZ Brush",
+    year: "",
+    title: "A smart oral care app for busy people",
+    tags: ["Mobile", "Health"],
+    cover: f("saFC3vV7rUQevO6Uu0ZTauw8atU.webp"),
+    facts: [{ label: "Platform", value: "Mobile app" }],
+    sections: [
+      { title: "Idea", body: "Personalised brushing routines, real-time tracking and gamification for people too busy to keep a routine." },
+    ],
+    images: ["saFC3vV7rUQevO6Uu0ZTauw8atU.webp","FiB7yXYE9MuJH6RXqzP3jQisK8.webp"].map(f),
+  },
+  {
+    slug: "travel-website",
+    hook: "Travel packages, easier to explore.",
+    kind: "Web",
+    company: "Travel website",
+    year: "2021",
+    title: "Landing page redesign for a tour operator",
+    tags: ["Web", "Redesign"],
+    cover: f("iJrghARjj5pU854e9PjwpYGya3U.webp"),
+    facts: [
+      { label: "Timeline", value: "Jan – Aug 2021" },
+      { label: "Role", value: "Website Designer" },
+    ],
+    sections: [
+      { title: "Where it started", body: "This project began my move from industrial design into digital product design." },
+      { title: "Reimagined", body: "How I would redesign the landing page today, with current UX principles and visual design." },
+    ],
+    images: ["aC13xWGxIUhWkgJdg7sXoCtTnE.webp","XKN1PIGMtaPjeOyBYBcN8mIMJw.webp","wBzV6HzvoRPRPRHK7PAUgK6UeD8.webp","f1d17FjgYLuJ65FMTvjd15mhNJ4.webp","uQnuo39MlNc8hznZUet4SsKkLD4.webp","WyXNWYwc8iS9Vu0YF8HmVTXk8.webp"].map(f),
+  },
 ];
+
+export const all: Project[] = [...flagships, ...others];
+
+export const links = {
+  email: "Design.akshayb@gmail.com",
+  linkedin: "https://www.linkedin.com/in/akshay-bhatnagar03/",
+  resume: "https://drive.google.com/file/d/1bYAgzzNVPqKYzat-dvCude2w3uO2j5p6/view?usp=drive_link",
+};

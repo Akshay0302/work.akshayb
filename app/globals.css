@@ -1,12 +1,20 @@
 @import "tailwindcss";
 
-:root {
-  --bg: #f6f5f2;
-  --surface: #ffffff;
-  --fg: #111111;
-  --muted: #5c5c57;
-  --line: rgba(17, 17, 17, 0.12);
-  --accent: #1c6fe0;
+:root, [data-theme="dark"] {
+  --bg: #0b0b0c;
+  --surface: #151516;
+  --fg: #f3f1ea;
+  --muted: #9a988f;
+  --line: rgba(243, 241, 234, 0.14);
+  --accent: #3b8cff;
+}
+[data-theme="light"] {
+  --bg: #f3f1ea;
+  --surface: #e9e6dc;
+  --fg: #0b0b0c;
+  --muted: #5d5b54;
+  --line: rgba(11, 11, 12, 0.14);
+  --accent: #1458d6;
 }
 
 @theme inline {
@@ -16,21 +24,38 @@
   --color-muted: var(--muted);
   --color-line: var(--line);
   --color-accent: var(--accent);
-  --font-sans: var(--font-inter);
+  --font-sans: var(--font-dm);
   --font-serif: var(--font-instrument);
   --font-mono: var(--font-jetbrains);
 }
 
-html { scroll-behavior: smooth; }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
-
+html { background: var(--bg); }
 body {
   background: var(--bg);
   color: var(--fg);
-  font-family: var(--font-inter), system-ui, sans-serif;
+  font-family: var(--font-dm), system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
+  transition: background-color 0.4s ease, color 0.4s ease;
+  overflow-x: hidden;
 }
-
+::selection { background: var(--accent); color: #fff; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
 
-.label { font-family: var(--font-jetbrains), monospace; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+.label { font-family: var(--font-jetbrains), monospace; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; }
+.display { font-family: var(--font-instrument), serif; font-weight: 400; letter-spacing: -0.02em; line-height: 0.9; }
+
+.marquee { display: flex; width: max-content; animation: marquee 38s linear infinite; }
+@keyframes marquee { to { transform: translateX(-50%); } }
+
+.strip { scrollbar-width: none; }
+.strip::-webkit-scrollbar { display: none; }
+
+.grain::after {
+  content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 60; opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee { animation: none; }
+  * { transition-duration: 0.01ms !important; }
+}

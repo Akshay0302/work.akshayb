@@ -1,48 +1,44 @@
+import { Reveal } from "@/components/Motion";
+
 export const metadata = { title: "How I build — Akshay Bhatnagar" };
 
 const steps = [
-  { n: "01", t: "Design", d: "Research, flows and UI in Figma, built on a real design system." },
-  { n: "02", t: "Connect", d: "The Figma MCP gives Claude Code direct access to my components, tokens and layouts." },
-  { n: "03", t: "Build", d: "Claude Code and Cursor turn those designs into working, code-ready prototypes." },
-  { n: "04", t: "Ship and test", d: "GitHub and Vercel give a live preview to test with real users and engineers." },
+  { n: "01", t: "Design", d: "Flows and UI in Figma, on a real design system." },
+  { n: "02", t: "Connect", d: "Figma MCP hands my components and tokens to Claude Code." },
+  { n: "03", t: "Build", d: "Claude Code and Cursor turn designs into working prototypes." },
+  { n: "04", t: "Ship", d: "GitHub and Vercel put a live link in people's hands." },
 ];
 
 export default function AI() {
   return (
-    <div className="mx-auto w-full max-w-[1120px] px-5 sm:px-8">
-      <p className="label mt-8">How I build</p>
-      <h1 className="mt-3 font-serif text-[clamp(2.25rem,6vw,4.5rem)] leading-[1.05] tracking-tight max-w-[20ch]">
-        Designs that don&rsquo;t stay in Figma.
-      </h1>
-      <p className="mt-6 max-w-[60ch] text-lg text-muted leading-relaxed">
-        I use AI to move from idea to working prototype quickly. At Lucid, our team creates AI workflows and uses the Figma MCP to bring our ideas and designs to life. Outside work I build automated systems and projects with Claude Code.
+    <div className="px-5 sm:px-8 pt-32 sm:pt-40">
+      <p className="label text-muted">How I build</p>
+      <h1 className="display mt-4 max-w-[13ch] text-[clamp(3rem,10vw,10rem)]">Designs that don&rsquo;t stay <em className="text-accent">in Figma.</em></h1>
+      <p className="mt-8 max-w-[52ch] text-lg text-muted leading-relaxed">
+        At Lucid, our team creates AI workflows and uses the Figma MCP to bring ideas and designs to life. On my own time I build systems and automations with Claude Code.
       </p>
 
-      <ol className="mt-12 grid gap-px overflow-hidden rounded-[20px] border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
-        {steps.map((s) => (
-          <li key={s.n} className="bg-surface p-6">
-            <span className="label">{s.n}</span>
-            <h2 className="mt-3 font-serif text-2xl">{s.t}</h2>
-            <p className="mt-2 text-sm text-muted leading-relaxed">{s.d}</p>
-          </li>
+      <ol className="mt-20 border-t border-line">
+        {steps.map((s, i) => (
+          <Reveal key={s.n} delay={i * 0.05}>
+            <li className="grid grid-cols-[3rem_1fr] items-baseline gap-4 border-b border-line py-8 md:grid-cols-12">
+              <span className="label text-muted md:col-span-2">{s.n}</span>
+              <h2 className="display text-[clamp(2.25rem,6vw,5rem)] md:col-span-5">{s.t}</h2>
+              <p className="col-start-2 text-muted md:col-span-4 md:col-start-9">{s.d}</p>
+            </li>
+          </Reveal>
         ))}
       </ol>
 
-      <section className="mt-12" aria-labelledby="stack">
-        <h2 id="stack" className="label">My stack</h2>
-        <ul className="mt-4 flex flex-wrap gap-2">
-          {["Figma", "Figma MCP", "Claude Code", "Cursor", "GitHub", "Vercel", "ProtoPie"].map((t) => (
-            <li key={t} className="rounded-full border border-line bg-surface px-4 py-2 text-sm">{t}</li>
-          ))}
-        </ul>
-      </section>
+      <ul className="mt-16 flex flex-wrap gap-2">
+        {["Figma", "Figma MCP", "Claude Code", "Cursor", "GitHub", "Vercel", "ProtoPie"].map((t) => (
+          <li key={t} className="label rounded-full border border-line px-4 py-2.5">{t}</li>
+        ))}
+      </ul>
 
-      <section className="mt-12 rounded-[20px] border border-line bg-surface p-6 max-w-[760px]">
-        <h2 className="label">This portfolio</h2>
-        <p className="mt-2 leading-relaxed">
-          This site was designed with a team of AI design skills, then built in code with Claude Code and deployed on Vercel.
-        </p>
-      </section>
+      <p className="display mt-24 max-w-[20ch] text-[clamp(2rem,5vw,4.5rem)] leading-[1.02]">
+        This site is the proof. Designed, then built with Claude Code and shipped on Vercel.
+      </p>
     </div>
   );
 }
