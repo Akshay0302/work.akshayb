@@ -8,7 +8,13 @@ const zero = (): Vec => ({ tx: 0, ty: 0, rx: 0, ry: 0, ix: 0, iy: 0 });
 
 // Cover photo with depth: the card tilts and drifts toward the cursor (a light magnetic pull),
 // while the picture inside moves the opposite way, so it reads as layered. Eases back at rest.
-export default function DepthPhoto() {
+export default function DepthPhoto({
+  src = "/akshay-cover.jpg",
+  alt = "Akshay Bhatnagar standing beside a Lucid Air",
+  pos = "50% 22%",
+  width = "16rem",
+  stretch = true, // true: fill the height of the neighbouring column (home hero). false: fixed 4:5 card.
+}: { src?: string; alt?: string; pos?: string; width?: string; stretch?: boolean }) {
   const box = useRef<HTMLDivElement>(null); // never transformed: stable measuring box
   const card = useRef<HTMLDivElement>(null);
   const inner = useRef<HTMLDivElement>(null);
@@ -76,19 +82,19 @@ export default function DepthPhoto() {
   }, []);
 
   return (
-    <div ref={box} className="group relative w-[min(100%,16rem)] lg:h-full">
+    <div ref={box} className={`group relative ${stretch ? "lg:h-full" : ""}`} style={{ width: `min(100%, ${width})` }}>
       {/* Green glow under the card ("available" colour) */}
       <div aria-hidden className="absolute inset-x-5 -bottom-7 h-24 rounded-full bg-emerald-500/45 opacity-0 blur-3xl transition-opacity duration-500 group-hover:opacity-100" />
-      <div ref={card} className="relative aspect-[4/5] overflow-hidden rounded-[2.5rem] bg-surface shadow-2xl will-change-transform lg:aspect-auto lg:h-full">
+      <div ref={card} className={`relative aspect-[4/5] overflow-hidden rounded-[2.5rem] bg-surface shadow-2xl will-change-transform ${stretch ? "lg:aspect-auto lg:h-full" : ""}`}>
         <div ref={inner} className="absolute inset-0 will-change-transform">
           <Image
-            src="/akshay-cover.jpg"
-            alt="Akshay Bhatnagar standing beside a Lucid Air"
+            src={src}
+            alt={alt}
             fill
             priority
-            sizes="(min-width: 1024px) 256px, 70vw"
+            sizes="(min-width: 1024px) 320px, 70vw"
             className="object-cover"
-            style={{ objectPosition: "50% 22%" }}
+            style={{ objectPosition: pos }}
           />
         </div>
       </div>

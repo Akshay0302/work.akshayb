@@ -1,5 +1,5 @@
 import { profile, experience, awards, education, skills, tools } from "@/data/profile";
-import Image from "next/image";
+import DepthPhoto from "@/components/DepthPhoto";
 
 export const metadata = { title: "About — Akshay Bhatnagar" };
 
@@ -20,36 +20,27 @@ const team = [
 export default function About() {
   return (
     <div className="wrap pt-14 sm:pt-20">
-      <p className="label text-muted">About</p>
-      <h1 className="display mt-5 max-w-[34ch] text-[clamp(1.75rem,3.2vw,2.5rem)]">
-        A product designer for mobile, systems and AI-assisted workflows.
-      </h1>
-
-      <div className="mt-10">
-        <div className="space-y-5 text-lg leading-relaxed md:columns-2 md:gap-14 md:space-y-0 [&>p]:mb-5 [&>p]:break-inside-avoid">
-          <p>
-            I&rsquo;m a Product Designer with 4+ years of experience across mobile applications, responsive web and connected digital products. I translate complex requirements into consistent, usable experiences.
-          </p>
-          <p>
-            At Lucid Motors I own UX/UI for mobile and in-vehicle features, work with product managers and engineers, and bring AI into how our team explores and prototypes. I hold a Master&rsquo;s from SCAD (GPA 4.0) and a B.Des in Product Design.
-          </p>
-          <p className="text-muted">
-            {profile.based}. {profile.relocation}.
-          </p>
+      <div className="grid items-start gap-12 lg:grid-cols-[minmax(0,1fr)_20rem] lg:gap-16">
+        <div>
+          <p className="label text-muted">About</p>
+          <h1 className="display mt-5 max-w-[26ch] text-[clamp(1.75rem,3.2vw,2.5rem)]">
+            A product designer for mobile, systems and AI-assisted workflows.
+          </h1>
+          <div className="mt-10 max-w-[62ch] space-y-5 text-lg leading-relaxed">
+            <p>
+              I&rsquo;m a Product Designer with 4+ years of experience across mobile applications, responsive web and connected digital products. I translate complex requirements into consistent, usable experiences.
+            </p>
+            <p>
+              At Lucid Motors I own UX/UI for mobile and in-vehicle features, work with product managers and engineers, and bring AI into how our team explores and prototypes. I hold a Master&rsquo;s from SCAD (GPA 4.0) and a B.Des in Product Design.
+            </p>
+            <p className="text-muted">
+              {profile.based}. {profile.relocation}.
+            </p>
+          </div>
         </div>
-      </div>
-
-      <div className="mt-12 grid gap-3 sm:grid-cols-2">
-        {[
-          { src: "/bmw-workshop.jpg", alt: "Team workshop with sticky notes and whiteboards for the BMW iDrive project", cap: "Workshops with my BMW iDrive team.", pos: "50% 50%", wide: true },
-          { src: "/akshay-laptop.jpg", alt: "Akshay at his desk, designing in Figma", cap: "Designing and prototyping at my desk.", pos: "30% 50%" },
-          { src: "/akshay-presenting.jpg", alt: "Akshay presenting a project to his team", cap: "Walking a team through a project.", pos: "60% 40%" },
-        ].map((f) => (
-          <figure key={f.src} className={`relative overflow-hidden rounded-2xl bg-surface ${f.wide ? "aspect-[16/9] sm:col-span-2" : "aspect-[3/2]"}`}>
-            <Image src={f.src} alt={f.alt} fill priority={f.wide} sizes={f.wide ? "(min-width: 1500px) 1250px, 100vw" : "(min-width: 1500px) 620px, (min-width: 640px) 50vw, 100vw"} className="object-cover" style={{ objectPosition: f.pos }} />
-            <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/65 to-transparent px-4 pb-3 pt-10 text-sm text-white">{f.cap}</figcaption>
-          </figure>
-        ))}
+        <div className="lg:justify-self-end">
+          <DepthPhoto src="/akshay-laptop.jpg" alt="Akshay at his desk, designing in Figma" pos="20% 50%" width="20rem" stretch={false} />
+        </div>
       </div>
 
       <section aria-labelledby="spec" className="mt-20 border-t border-line pt-10">
