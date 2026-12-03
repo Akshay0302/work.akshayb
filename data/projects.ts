@@ -1,6 +1,6 @@
 const f = (file: string) => `https://framerusercontent.com/images/${file}`;
 
-export type Section = { title: string; body: string };
+export type Section = { title: string; body?: string; images?: string[] };
 
 export type Project = {
   slug: string;
@@ -20,6 +20,8 @@ export type Project = {
   facts: { label: string; value: string }[];
   sections: Section[];
   images: string[];
+  deep?: Section[]; // longer write-up, shown at the 8 min reading depth
+  gallery?: string[]; // mockups and renders, shown at the 2 min reading depth
   links?: { label: string; href: string }[];
 };
 
@@ -138,58 +140,135 @@ export const flagships: Project[] = [
     hook: "A crypto wallet you wear.",
     kind: "Red Dot winner",
     company: "Aegis",
-    year: "2025",
+    year: "2024",
     title: "A wearable crypto wallet, designed in 4 days",
     problem: "Many users struggle to store and manage cryptocurrency securely, especially for everyday transactions.",
     role: "Lead Product Designer and Project Manager.",
     solution:
       "A wrist-worn hardware wallet with a companion app: secure storage, social savings pools and instant block or secure controls.",
-    result: "Red Dot Award winner",
-    resultNote: "Startup competition, 4-day sprint",
+    result: "Red Dot Design Concept Award 2025",
+    resultNote: "SCAD Master's project, four-day design sprint",
     tags: ["FinTech", "Hardware + app", "Lead Designer"],
     cover: f("7YqxeFWFmoaicQv9T5CoWQ0AHtk.webp"),
     facts: [
-      { label: "Timeline", value: "4 days, Jan 2025" },
-      { label: "Role", value: "Lead Product Designer and PM" },
-      { label: "Team", value: "6 designers" },
-      { label: "Tools", value: "Figma, Rhino 3D, KeyShot, Adobe Suite" },
-    ],
+        {
+              "label": "Timeline",
+              "value": "4-day sprint, Apr – May 2024"
+        },
+        {
+              "label": "Role",
+              "value": "Lead Product Designer and Project Manager"
+        },
+        {
+              "label": "Team",
+              "value": "Akshay Bhatnagar, Mian Irtiza Aftab, Emma Schiender, Tayyab Younas, Pal and Pranay"
+        },
+        {
+              "label": "Tools",
+              "value": "Figma, Rhino 3D, KeyShot, Adobe Suite"
+        }
+  ],
     sections: [
-      {
-        title: "Context",
-        body: "Cryptocurrency has around 18.7 million daily users, but people struggle with security and management. Aegis combines security, convenience and style in one wearable.",
-      },
-      {
-        title: "Process",
-        body: "Research: identified pain points like phishing scams and private key management. Ideation: a wearable with a secure chip and a companion app. Design: a premium titanium device with swappable straps. Testing: security and usability testing followed by feedback iterations.",
-      },
-      {
-        title: "Major pain points",
-        body: "Insecure storage for daily use. Phishing and malware aimed at private keys. Online wallets that put private keys at risk.",
-      },
-      {
-        title: "Features",
-        body: "Swappable straps for personalisation. Easy storage and management of crypto. Social savings pools. Monitor status, secure or block the bracelet instantly.",
-      },
-      {
-        title: "Branding",
-        body: "A modern, secure identity for the future of crypto, built on a sophisticated colour palette and the Space Grotesk typeface.",
-      },
-    ],
-    images: [
-      f("xndZkrpiPfbwTQ9cvmnwws3VLE.png"),
-      f("5x7ulmEijW8VfoJlBgP9Z1UoxlE.png"),
-      f("VDgqbNLkOg3ORSXSG2AuKpY07E.png"),
-      f("DzF5kHjz4E6daZQ2GZ6ggPJshcc.png"),
-      f("VcjhaOn3caI0oT6Qskn9EfH2lU.png"),
-      f("eUEpPtpIMqcJhSlEqL3OZjBtxTw.png"),
-      f("rIp1V9rgLz0DIedSEx5FdIHDQM.png"),
-      f("K1cOKTDTOO3Zw9yaPNWw03ePo4.png"),
-      f("WuG5R3baDemRohEvQnkPWTpXEc.png"),
-      f("NsnpevfZWbDlrLQati38wFcEzk.webp"),
-      f("TvG3ZGyJV6EBIWBBt3u6IwsJtPA.webp"),
-      f("ez4rLOAuPq4MGqWd98isbS9POA.webp"),
-    ],
+        {
+              "title": "Overview",
+              "body": "We designed a proof of concept for a wearable crypto wallet in 4 days for a startup competition. It is a wrist-worn hardware wallet that securely stores cryptocurrency, paired with a companion app that gives users full control over their finances and enables them to use crypto in everyday transactions. We built it for people who want a simple and secure way to manage their crypto without relying on traditional online wallets."
+        },
+        {
+              "title": "Context",
+              "body": "Cryptocurrency is booming, with 18.7 million daily users, but users struggle with security and management. Aegis was designed to solve these issues with a secure, wearable crypto wallet that combines security, convenience and style."
+        },
+        {
+              "title": "The problem",
+              "body": "Many users struggle to securely store and manage their cryptocurrency, especially for daily transactions."
+        },
+        {
+              "title": "Our goal",
+              "body": "Identify opportunities to improve crypto wallets, then design a proof of concept for a wearable hardware wallet that provides secure, easy and everyday use."
+        },
+        {
+              "title": "Outcome",
+              "body": "Designed a proof of concept for a wearable crypto hardware wallet in just 4 days. Created a companion app for the product. Pitched the concept at a startup competition."
+        },
+        {
+              "title": "Key stages",
+              "body": "Research: identified user pain points like phishing scams and private key management. Ideation: conceptualised a wearable device with a secure chip and companion app. Design: developed a premium titanium device with customisable straps and secure features. Testing: rigorous testing for security and usability, followed by user feedback iterations."
+        }
+  ],
+    deep: [
+        {
+              "title": "01 · Feasibility simulations",
+              "body": "A first-year revenue simulation to test whether the concept could stand up as a product.",
+              "images": [
+                    "/aegis/1KO6socEm72E7QTOMeEuahI3A.jpg"
+              ]
+        },
+        {
+              "title": "02 · Concept sketching",
+              "body": "We began by sketching wireframes on both paper and digitally to quickly validate our ideas. We then tested the paper prototypes to ensure our concepts were genuinely beneficial. This step was crucial before we developed and tested digital prototypes.",
+              "images": [
+                    "/aegis/NsnpevfZWbDlrLQati38wFcEzk.jpg"
+              ]
+        },
+        {
+              "title": "Product design",
+              "body": "We explored different design possibilities for both the Aegis hard wallet band and its companion app. Our goal was to ensure the product was not only functional but also sleek and user-friendly. We started with rough sketches, brainstorming various form factors for the band, focusing on wearability, accessibility and security. For the app, we sketched out key user flows, mapping out how people would interact with essential features like wallet access, transactions and the savings pool.",
+              "images": [
+                    "/aegis/TvG3ZGyJV6EBIWBBt3u6IwsJtPA.jpg"
+              ]
+        },
+        {
+              "title": "Design system",
+              "images": [
+                    "/aegis/ez4rLOAuPq4MGqWd98isbS9POA.jpg"
+              ]
+        },
+        {
+              "title": "Design anatomy",
+              "images": [
+                    "/aegis/7AOz5otH3OyKwlRn4VJlr5bpU.jpg"
+              ]
+        },
+        {
+              "title": "Major pain points",
+              "body": "Insecure storage: users struggle to securely store their cryptocurrency, especially for daily use. Phishing and malware: many face phishing scams and malware designed to steal private keys. Private key vulnerability: online wallets are prone to attacks, risking the loss of private keys."
+        },
+        {
+              "title": "Branding and typography",
+              "body": "A modern and secure identity for the future of crypto. Featuring a sophisticated colour palette and the Space Grotesk typeface, Aegis embodies security, effortlessness and style. The branding reflects a seamless blend of innovation and elegance, redefining crypto wallet security.",
+              "images": [
+                    "/aegis/Ip7djZGQDFpWOef0mJD5PotQv8.jpg"
+              ]
+        },
+        {
+              "title": "Features",
+              "body": "1. Swappable straps allow for personalisation. 2. Easily store and manage your crypto. 3. Create social savings pools. 4. Monitor status, secure or block your bracelet instantly.",
+              "images": [
+                    "/aegis/KYPDsm1lfxjBvazjuSREzi4XRk.jpg",
+                    "/aegis/BX44Rko2Q3qZ98dSJD3W6uQNg.jpg"
+              ]
+        }
+  ],
+    gallery: [
+        "/aegis/xndZkrpiPfbwTQ9cvmnwws3VLE.jpg",
+        "/aegis/5x7ulmEijW8VfoJlBgP9Z1UoxlE.jpg",
+        "/aegis/VDgqbNLkOg3ORSXSG2AuKpY07E.jpg",
+        "/aegis/Ip7djZGQDFpWOef0mJD5PotQv8.jpg",
+        "/aegis/KYPDsm1lfxjBvazjuSREzi4XRk.jpg",
+        "/aegis/BX44Rko2Q3qZ98dSJD3W6uQNg.jpg",
+        "/aegis/TvG3ZGyJV6EBIWBBt3u6IwsJtPA.jpg",
+        "/aegis/ez4rLOAuPq4MGqWd98isbS9POA.jpg",
+        "/aegis/7AOz5otH3OyKwlRn4VJlr5bpU.jpg",
+        "/aegis/NsnpevfZWbDlrLQati38wFcEzk.jpg",
+        "/aegis/1KO6socEm72E7QTOMeEuahI3A.jpg",
+        "/aegis/CykluG4dhJZOAUM0T6sZDsmxzQ.jpg",
+        "/aegis/ehgdrGzMDmSsExOFKPgZ6NHeYgQ.jpg",
+        "/aegis/7Hvfu0Lij0pGUhfaZgC2j9wlhI.jpg",
+        "/aegis/23QZbhWh5UREPjmx3fQXbbnfFMk.jpg",
+        "/aegis/cAAfbzocIhCOZDuhV8KUJE8RjUo.jpg",
+        "/aegis/klLaBZS5uj0fUFetfLP9gykvCw.jpg",
+        "/aegis/puuquSrGCmBfe09YO1WdHzVnpY.jpg"
+  ],
+    images: [],
   },
   {
     slug: "bmw-idrive",
@@ -207,7 +286,7 @@ export const flagships: Project[] = [
     tags: ["Automotive", "UX research", "Lead Designer"],
     cover: f("1RSBnrURR79qM4GgbewDw5tcf3Q.webp"),
     facts: [
-      { label: "Timeline", value: "4 weeks, Feb – Mar 2024" },
+      { label: "Timeline", value: "Jan – Mar 2024" },
       { label: "Role", value: "Lead Product Designer and PM" },
       { label: "Team", value: "4 designers" },
       { label: "Tools", value: "Figma, Google Forms, Adobe Suite" },
@@ -233,6 +312,41 @@ export const flagships: Project[] = [
         title: "What we learned",
         body: "Improvisation matters when resources are limited. Test early and often. Reduce cognitive load.",
       },
+    ],
+    gallery: [
+      f("1RSBnrURR79qM4GgbewDw5tcf3Q.webp"),
+      f("PfUoAtJ8e6PdNFMT9y2anQw1Y.webp"),
+      f("uZbjSxUqqOHIfYHuaOapYfzB8o0.webp"),
+      f("N1iIExeiu3U050bItbMLgd3f2k.webp"),
+      f("DzF5kHjz4E6daZQ2GZ6ggPJshcc.png"),
+      f("VcjhaOn3caI0oT6Qskn9EfH2lU.png"),
+      f("3vCG0AgnaeEz0uLhHcbJF8TvMs.webp"),
+      f("0vxbZoppdO4mUvu88i6yZbR5dU.webp"),
+      f("JmhhgEfGliSYIjkn0rrVyKsn4U.webp"),
+      f("ANAVKPpEiQcLJqcnl81Y01zIOpQ.webp"),
+      f("tyCSL1RYLWmXwvfS4tjz1PiUUg.webp"),
+      f("L6KI754lmAIPmt0ZsFcbCk8owQ.png"),
+      f("rLiINsdZ1TIrbXaXhoFVKk0qa4.png"),
+      f("84X8vh0mjjMwcLif2DZqyNk.png"),
+      f("AoNnsxrbzhoF8u4nX7OWp7dsXs.webp"),
+      f("lH1OUcmD6s2iXCM2qVAK2KkXQ.webp"),
+      f("CNYop6Ckucig0rSP5AG1ssULYs.webp"),
+      f("2IvpAxcTztyKY8JNfl0Mqs7ztxw.png"),
+      f("AtEMo92t91Oc3ASfmVmlu71B54.webp"),
+      f("cpIDLG27hgsLazKEbu6FhUxXF8.webp"),
+      f("L3YRRnD0LIw0rj8hgPta00FhjU4.webp"),
+      f("5FEuoVtOI7FtztmG4tlzHKjcx5g.webp"),
+      f("DEaYkqT07oitlvsoPVace2kdAeo.webp"),
+      f("l2uJEIBjVsUKxrOc5Z0ZMnxA.webp"),
+      f("ylNJDAQrMLa3l1fdHIyrgG5q3g.webp"),
+      f("7vna2AtPxohyNQ1zXoC5Tu70HKI.webp"),
+      f("u3PZ6VQxgJre64oWGww7BqUYvA.webp"),
+      f("3PiqpTMQ2sJZfqD9wKFB9enbvuU.webp"),
+      f("DYjUiepPalO4FGGLAvj2W12otLE.webp"),
+      f("UcOuU27T4dGlVJQhzXhPwpr0tE.webp"),
+      f("wifb35QXlnF3s8Szs9o7nbC4Y.webp"),
+      f("UYkP6YnUz9rLKPrj13HgKhsFuE0.webp"),
+      f("lp6QhwjISDHeoKMHwxwcS1EZ1g.webp"),
     ],
     images: [
       f("WWyZh87aTCaJr72gwgGsKDi4FHQ.jpg"),
@@ -356,11 +470,12 @@ export const others: Project[] = [
     slug: "travel-website",
     hook: "Travel packages, easier to explore.",
     kind: "Web",
-    company: "Travel website",
+    company: "Sai Tour & Travel",
     year: "2021",
     title: "Landing page redesign for a tour operator",
     tags: ["Web", "Redesign"],
     cover: f("iJrghARjj5pU854e9PjwpYGya3U.webp"),
+    pos: "50% 0%",
     facts: [
       { label: "Timeline", value: "Jan – Aug 2021" },
       { label: "Role", value: "Website Designer" },
@@ -373,10 +488,8 @@ export const others: Project[] = [
   },
 ];
 
-export const all: Project[] = [...flagships, ...others];
+// Order matches the home page: professional work first, then awards and research, then earlier work.
+const order = ["lucid-motors", "park-plus", "bvam-ecommerce", "travel-website", "aegis", "bmw-idrive", "airglide", "realsense-xr", "360-delivery", "ez-brush"];
+const pool = [...flagships, ...others];
+export const all: Project[] = [...order.map((slug) => pool.find((p) => p.slug === slug)!), ...pool.filter((p) => !order.includes(p.slug))];
 
-export const links = {
-  email: "Design.akshayb@gmail.com",
-  linkedin: "https://www.linkedin.com/in/akshay-bhatnagar03/",
-  resume: "https://drive.google.com/file/d/1bYAgzzNVPqKYzat-dvCude2w3uO2j5p6/view?usp=drive_link",
-};
