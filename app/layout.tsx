@@ -15,13 +15,14 @@ export const metadata: Metadata = {
   title: "Akshay Bhatnagar — Product Designer, Mobile & AI Workflows",
   description:
     "Product Designer II at Lucid Motors. Mobile apps, design systems and AI-assisted prototyping. Open to relocate to Dubai, UAE.",
-  icons: { icon: "/logo.png" },
   openGraph: {
     title: "Akshay Bhatnagar — Product Designer",
     description: "Mobile products and the AI workflows that help teams ship faster.",
     url: "https://work.akshayb.com",
     type: "website",
+    siteName: "Akshay Bhatnagar",
   },
+  twitter: { card: "summary_large_image", title: "Akshay Bhatnagar — Product Designer", description: "Mobile products and the AI workflows that help teams ship faster." },
 };
 
 // Runs before first paint so there is no theme flash. Saved choice > ?theme= > system preference.
