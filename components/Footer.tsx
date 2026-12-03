@@ -19,7 +19,7 @@ export default function Footer() {
         <div>
           <p className="label text-muted">Pages</p>
           <p className="mt-3 flex gap-5 text-sm">
-            <Link href="/" className="link">Work</Link>
+            <Link href="/work" className="link">Work</Link>
             <Link href="/about" className="link">About</Link>
           </p>
         </div>

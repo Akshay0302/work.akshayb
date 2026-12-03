@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import ThemeSlider from "./ThemeSlider";
+import ScrollTop from "./ScrollTop";
 import Clock from "./Clock";
 import { HalfCircle, ClockIcon, Sun, Moon, Refresh } from "./Icons";
 import { useThemeT, commitTheme, nearest } from "@/lib/theme";
@@ -31,12 +32,12 @@ export default function ThemeDock() {
   const reset = () => commitTheme(window.matchMedia("(prefers-color-scheme: dark)").matches ? 1 : 0);
 
   return (
-    <div ref={ref} className="fixed bottom-5 right-5 z-50 flex flex-col items-end gap-3">
+    <div ref={ref} className="fixed right-5 z-50 flex flex-col items-end" style={{ bottom: "max(1.25rem, env(safe-area-inset-bottom))" }}>
       {open && (
         <div
           role="dialog"
           aria-label="Choose the page theme"
-          className="fade-in w-[19rem] rounded-[1.75rem] border border-line bg-bg p-5"
+          className="fade-in mb-3 w-[min(19rem,calc(100vw-2.5rem))] rounded-[1.75rem] border border-line bg-bg p-5"
           style={{ boxShadow: "0 28px 70px -14px rgba(16,185,129,0.5), 0 4px 18px rgba(0,0,0,0.08)" }}
         >
           <div className="flex items-start justify-between">
@@ -61,6 +62,7 @@ export default function ThemeDock() {
           <ThemeSlider className="mt-3" />
         </div>
       )}
+      <ScrollTop />
       <button
         type="button"
         onClick={() => setOpen((o) => !o)}

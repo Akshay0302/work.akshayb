@@ -1,3 +1,4 @@
+import Link from "next/link";
 import Hero from "@/components/Hero";
 import WorkTabs, { type Tab } from "@/components/WorkTabs";
 import { all, others } from "@/data/projects";
@@ -47,7 +48,10 @@ export default function Home() {
       <Hero />
 
       <section id="work" aria-labelledby="work-h" className="wrap pb-8">
-        <h2 id="work-h" className="display text-2xl">Selected work</h2>
+        <div className="flex items-baseline justify-between gap-4">
+          <h2 id="work-h" className="display text-2xl">Selected work</h2>
+          <Link href="/work" className="link text-[15px] text-muted">View all work →</Link>
+        </div>
         <div className="mt-8">
           <WorkTabs tabs={tabs} />
         </div>

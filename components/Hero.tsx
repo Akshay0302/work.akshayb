@@ -9,12 +9,12 @@ import { all } from "@/data/projects";
 
 const bySlug = (slug: string) => all.find((p) => p.slug === slug)!;
 
-// Experience row -> tile text, year shown, and the case study its hover thumbnail / link points to.
-const rowMeta: Record<string, { tile: string; year: string; slug: string }> = {
-  "Lucid Motors": { tile: "L", year: "2025", slug: "lucid-motors" },
-  "Park+": { tile: "P+", year: "2022", slug: "park-plus" },
-  "BVAM Enterprise Travel Backpack": { tile: "B", year: "2021", slug: "bvam-ecommerce" },
-  "Sai Tour & Travel": { tile: "S", year: "2021", slug: "travel-website" },
+// Experience row -> the case study its hover thumbnail / link points to.
+const rowMeta: Record<string, { slug: string }> = {
+  "Lucid Motors": { slug: "lucid-motors" },
+  "Park+": { slug: "park-plus" },
+  "BVAM Enterprise Travel Backpack": { slug: "bvam-ecommerce" },
+  "Sai Tour & Travel": { slug: "travel-website" },
 };
 
 // One top section: photo, headline and Experience all in one view. (The scrolling cover band is
@@ -72,7 +72,7 @@ export default function Hero() {
                         <span className="text-[17px]">{e.company.replace(" Enterprise Travel Backpack", "")}</span>
                         <span className="text-sm text-muted">{e.role}</span>
                       </div>
-                      <span className="mono text-sm text-muted">{m.year}</span>
+                      <span className="mono shrink-0 whitespace-nowrap text-[13px] text-muted">{e.period}</span>
                     </Link>
                   </HoverPreview>
                 </li>

@@ -2,7 +2,8 @@
 
 import { useEffect, useState } from "react";
 
-// Round button, bottom-left. Appears once you have scrolled a screen down; smooth-scrolls back to the top.
+// Sits in the bottom-right stack, directly above the theme button (same size, same right edge, 12px apart).
+// Appears once you have scrolled a screen down. The row collapses to zero height when hidden, so it never leaves a gap.
 export default function ScrollTop() {
   const [show, setShow] = useState(false);
   useEffect(() => {
@@ -16,14 +17,20 @@ export default function ScrollTop() {
     window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
   };
   return (
-    <button
-      type="button"
-      onClick={go}
-      aria-label="Scroll to top"
-      tabIndex={show ? 0 : -1}
-      className={`fixed bottom-5 left-5 z-50 flex h-11 w-11 cursor-pointer items-center justify-center rounded-xl border border-line bg-bg text-fg shadow-md transition-all duration-300 hover:scale-105 ${show ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-3 opacity-0"}`}
-    >
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="M12 19V5M5 12l7-7 7 7" /></svg>
-    </button>
+    <div className={`grid transition-all duration-300 ${show ? "grid-rows-[1fr] opacity-100" : "pointer-events-none grid-rows-[0fr] opacity-0"}`} aria-hidden={!show}>
+      <div className="overflow-hidden">
+        <div className="pb-3">
+          <button
+            type="button"
+            onClick={go}
+            aria-label="Scroll to top"
+            tabIndex={show ? 0 : -1}
+            className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-xl border border-line bg-bg text-fg shadow-md transition-colors hover:bg-surface"
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="M12 19V5M5 12l7-7 7 7" /></svg>
+          </button>
+        </div>
+      </div>
+    </div>
   );
 }

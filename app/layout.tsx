@@ -5,7 +5,6 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import ThemeDock from "@/components/ThemeDock";
 import NavTracker from "@/components/NavTracker";
-import ScrollTop from "@/components/ScrollTop";
 
 const inter = Inter({ variable: "--font-inter", subsets: ["latin"] });
 const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
@@ -42,7 +41,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <main id="main" className="flex-1">{children}</main>
         <Footer />
         <ThemeDock />
-        <ScrollTop />
         <NavTracker />
       </body>
     </html>
